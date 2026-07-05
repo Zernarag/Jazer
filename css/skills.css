@@ -1,0 +1,136 @@
+/* ============================================
+   SKILLS.CSS — Skills Section (Conveyor Belt)
+   ============================================ */
+
+.skills {
+    background: var(--color-bg-alt);
+}
+
+/* ---- Marquee / Conveyor Belt ---- */
+.skills-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-block: var(--space-lg);
+    margin-top: var(--space-xl);
+}
+
+.skills-marquee::before,
+.skills-marquee::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.skills-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg-alt), transparent);
+}
+.skills-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg-alt), transparent);
+}
+
+.skills-marquee_track {
+    display: flex;
+    gap: 2.5rem;
+    animation: marquee-scroll 25s linear infinite;
+    width: max-content;
+}
+.skills-marquee_items {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.skill-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 80px;
+    padding: 0.75rem var(--space-xs);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    transition: transform 300ms var(--ease-spring), box-shadow var(--transition-slow);
+}
+.skill-icon:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: var(--shadow-md);
+}
+.skill-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+.skill-icon span {
+    font-family: var(--font-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.skills-marquee:hover .skills-marquee_track {
+    animation-play-state: paused;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .skill-icon {
+        min-width: 64px;
+        padding: var(--space-xs) 0.35rem;
+    }
+    .skill-icon img {
+        width: 36px;
+        height: 36px;
+    }
+    .skill-icon span {
+        font-size: 0.5rem;
+    }
+    .skills-marquee_track,
+    .skills-marquee_items {
+        gap: var(--space-lg);
+    }
+    .skills-marquee_track {
+        animation-duration: 18s;
+    }
+    .skills-marquee::before,
+    .skills-marquee::after {
+        width: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skill-icon {
+        min-width: 52px;
+        padding: 0.35rem 0.25rem;
+    }
+    .skill-icon img {
+        width: 28px;
+        height: 28px;
+    }
+    .skills-marquee_track,
+    .skills-marquee_items {
+        gap: var(--space-md);
+    }
+    .skills-marquee_track {
+        animation-duration: 14s;
+    }
+    .skills-marquee::before,
+    .skills-marquee::after {
+        width: 24px;
+    }
+}
+

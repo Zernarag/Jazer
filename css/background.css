@@ -1,0 +1,131 @@
+.hero_bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero_grid {
+    position: absolute;
+    inset: -1px;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+}
+
+.hero_mesh {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(65, 113, 145, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(46, 86, 117, 0.15), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(92, 142, 175, 0.10), transparent 50%);
+    filter: blur(10px);
+}
+
+/* ============================================
+   ABOUT — soft accent glow behind the blueprint grid
+   ============================================ */
+.about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 10% 15%, var(--accent-tint-10), transparent 40%),
+        radial-gradient(circle at 92% 85%, rgba(92, 142, 175, 0.08), transparent 45%);
+    pointer-events: none;
+}
+
+/* ============================================
+   PROJECTS — faint schematic grid + corner glow
+   ============================================ */
+.projects {
+    position: relative;
+    overflow: hidden;
+}
+.projects::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+    pointer-events: none;
+}
+.projects::after {
+    content: '';
+    position: absolute;
+    top: -12%;
+    right: -8%;
+    z-index: 0;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, var(--accent-tint-10), transparent 65%);
+    filter: blur(4px);
+    pointer-events: none;
+}
+.projects .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   SKILLS — gradient wash + diagonal hatch behind the belt
+   ============================================ */
+.skills {
+    position: relative;
+    overflow: hidden;
+}
+.skills::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 100%, var(--accent-tint-10), transparent 70%),
+        repeating-linear-gradient(135deg, var(--grid-line) 0 1px, transparent 1px 26px);
+    pointer-events: none;
+}
+.skills .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   CONTACT — calm dotted grid + corner mesh
+   ============================================ */
+.contact {
+    overflow: hidden;
+}
+.contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: radial-gradient(var(--grid-line-strong) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 70% 70% at 12% 20%, black 15%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 12% 20%, black 15%, transparent 70%);
+    pointer-events: none;
+}
+.contact::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(circle at 88% 15%, rgba(65, 113, 145, 0.10), transparent 50%);
+    pointer-events: none;
+}
+.contact .container {
+    position: relative;
+    z-index: 1;
+}

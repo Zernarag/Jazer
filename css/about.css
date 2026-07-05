@@ -1,0 +1,256 @@
+.about {
+    position: relative;
+    background: var(--color-bg-alt);
+    overflow: hidden;
+}
+
+.about_dotgrid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+    background-image: radial-gradient(var(--grid-line-strong) 1.4px, transparent 1.4px);
+    background-size: 26px 26px;
+    pointer-events: none;
+}
+
+.about .container {
+    position: relative;
+    z-index: 1;
+}
+
+.about_grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-2xl);
+    align-items: start;
+}
+
+.blueprint-sheet {
+    position: relative;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(#e9eef5 1px, transparent 1px),
+        linear-gradient(90deg, #e9eef5 1px, transparent 1px);
+    background-size: 20px 20px;
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+
+    padding: var(--space-xl) var(--space-lg) 2.5rem;
+    overflow: hidden;
+
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 5; 
+    margin: 0 auto;
+}
+
+.blueprint-sheet_corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--color-accent);
+    z-index: 1;
+}
+.blueprint-sheet_corner--tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.blueprint-sheet_corner--tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.blueprint-sheet_corner--bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.blueprint-sheet_corner--br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+.blueprint-sheet_photo {
+    width: 180px;
+    height: 240px; 
+    margin-inline: auto;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    position: relative;
+    z-index: 1;
+}
+
+.blueprint-sheet_photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.blueprint-sheet_dim {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-faint);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-top: var(--space-xs);
+}
+.blueprint-sheet_dim::before {
+    content: '◄──────────────► ';
+}
+
+.blueprint-sheet_callout {
+    position: relative;
+    margin-top: var(--space-lg);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 0.25rem 0.75rem 0.25rem 1.5rem;
+    border-radius: 4px;
+    z-index: 1;
+}
+.blueprint-sheet_callout--1 {
+    margin-right: var(--space-lg);
+}
+.blueprint-sheet_leader {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1px;
+    background: var(--color-accent);
+}
+
+.blueprint-sheet_titleblock {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--border-strong);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border-soft);
+    position: relative;
+    z-index: 1;
+}
+.blueprint-sheet_titleblock div {
+    background: rgba(255, 255, 255, 0.95);
+    padding: var(--space-xs) var(--space-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.blueprint-sheet_titleblock span {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--color-text-faint);
+    letter-spacing: 0.06em;
+}
+.blueprint-sheet_titleblock strong {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+
+.about_bio {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+}
+.about_bio:nth-of-type(1) { animation-delay: 3.2s; }
+.about_bio:nth-of-type(2) { animation-delay: 3.4s; }
+.about_bio:nth-of-type(3) { animation-delay: 3.6s; }
+
+.about_stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin-block: 1.75rem;
+    padding-block: var(--space-lg);
+    border-block: 1px solid var(--border-soft);
+}
+.stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px;
+}
+.stat_value {
+    font-family: var(--font-mono);
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--color-accent-soft);
+    line-height: 1;
+}
+.stat_suffix {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--color-accent-soft);
+}
+.stat_label {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--color-text-faint);
+    margin-top: var(--space-2xs);
+}
+
+.about_meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+}
+.about_meta-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-faint);
+    margin-bottom: var(--space-sm);
+    text-transform: uppercase;
+}
+.about_meta-block p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+.about_meta-block p span {
+    color: var(--color-text);
+}
+
+@media (max-width: 940px) {
+    .about_grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+    .about_diagram {
+        max-width: 420px;
+        margin-inline: auto;
+    }
+    .about_stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .about_meta {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .blueprint-sheet_photo {
+        width: 150px;
+        height: 200px;
+    }
+
+    .blueprint-sheet_callout--1,
+    .blueprint-sheet_callout--2 {
+        display: block;
+        margin-right: 0;
+    }
+
+    .blueprint-sheet_titleblock {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about_stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    .blueprint-sheet {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+    }
+}
+
+

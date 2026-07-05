@@ -1,0 +1,135 @@
+/* ============================================
+   CONTACT.CSS — Contact Section
+   ============================================ */
+
+.contact {
+    position: relative;
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+}
+
+.contact .fig-tag,
+.contact .fig-tag_bracket {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+.contact .section_title {
+    color: var(--color-text);
+}
+.contact .section_subtitle {
+    color: var(--color-text-muted);
+}
+
+/* ---- Contact Grid ---- */
+.contact_grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--space-2xl);
+    align-items: start;
+}
+
+/* ---- Contact Info ---- */
+.contact_info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+.contact_info-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    transition: color var(--transition-base);
+}
+.contact_info-row:hover {
+    color: var(--color-text);
+}
+.contact_icon {
+    font-size: 1.25rem;
+    opacity: 0.8;
+}
+
+.contact_socials {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+}
+/* On this section the icons show full colour on hover instead of a tinted filter */
+.contact_socials .social-icon:hover {
+    background: var(--color-surface);
+}
+.contact_socials .social-icon:hover img {
+    filter: none;
+}
+
+/* ---- Contact Form ---- */
+.contact_form {
+    background: var(--color-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-row {
+    margin-bottom: var(--space-lg);
+}
+.form-row label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-faint);
+    margin-bottom: var(--space-xs);
+    text-transform: uppercase;
+}
+.form-row input,
+.form-row textarea {
+    width: 100%;
+    border-bottom: 1px solid var(--border-soft);
+    padding-block: var(--space-xs);
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: border-color var(--transition-base);
+    resize: vertical;
+}
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+    color: rgba(17, 34, 51, 0.25);
+}
+.form-row input:focus,
+.form-row textarea:focus {
+    border-color: var(--color-accent);
+}
+.form-row textarea {
+    min-height: 80px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 940px) {
+    .contact_grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+    .contact_info {
+        order: 2;
+    }
+    .contact_form {
+        order: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact_form {
+        padding: var(--space-lg);
+    }
+    .contact_socials {
+        justify-content: center;
+    }
+    .contact_info-row {
+        font-size: 0.875rem;
+    }
+}
